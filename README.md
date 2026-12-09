@@ -60,3 +60,13 @@ Plain HTML, CSS and JavaScript. No package installation or build step is require
 
 ## Relationship to FUTO Maps
 FUTO Central is a separate repository and application. It does not modify or deploy the futo-maps repository.
+
+
+## Additional information areas
+- University profile with current Vice-Chancellor strategy, history, motto, vision, mission and core values.
+- Fees and scholarship guidance with official invoice and announcement links; no unofficial amounts or unverified awards.
+- Official policy/document directory, including directly linked FUTO AI Policy (2026) and NERD policy PDF, plus homepage-listed policy links.
+- Student welfare page with public SUG and Health Services-related announcements; unverified emergency telephone numbers are deliberately omitted.
+- Careers/vacancies and FUTO Alumni Association information, with notice-date cautions.
+- Historical events archive and a local knowledge finder. The knowledge finder searches the published local guide; it is not an AI chatbot or live university API.
+- The current Vice-Chancellor's 2026 strategic blueprint is sourced to FUTO's official news publication.
