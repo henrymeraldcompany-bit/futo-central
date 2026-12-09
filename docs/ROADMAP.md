@@ -52,3 +52,12 @@ The initial public information app is implemented. The complete platform plan re
 - Official links reviewed.
 - PWA cache and service worker tested.
 - Pages workflow succeeds and published URL is checked.
+
+
+## Additional public modules now included
+- University identity and strategic governance summary.
+- Fees/payment safety and scholarship-notice guidance.
+- University policy/document index.
+- Student welfare, SUG and publicly reported health-support initiatives.
+- Careers, vacancy notice status caveats and alumni overview.
+- Official events archive and local information search.
