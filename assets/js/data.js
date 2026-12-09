@@ -99,6 +99,57 @@ people:{staffPortal:"https://staff.futo.edu.ng/",verifiedLeadership:[
 {name:"Mrs. Ebere Obianuju Nwadike",role:"University Bursar"},
 {name:"Dr (Mrs) Justina Ekere",role:"University Librarian"}],note:"A dated snapshot of principal officers shown on FUTO’s Staff Portal when this release was reviewed. Appointments and contact details may change; use the live staff portal."},
 campus:{address:"Federal University of Technology, Owerri, Ihiagwa, Owerri West, Imo State, Nigeria",approximate:{lat:5.3927,lon:6.9863},coordinateNote:"The general map pin is approximate and sourced from a third-party location listing, not a university-issued survey. It is only a campus reference point. Individual building locations, entrances, accessible paths and pedestrian routes have not been field-verified.",mapSource:"https://goedu.ng/institutions/universities/federal/imo/federal-university-of-technology-owerri/location/"},
+governance:{
+motto:"Technology for Service",
+vision:"To reposition FUTO as a globally competitive, world-class university distinguished by excellence in teaching, cutting-edge research, technological innovation, entrepreneurship and impactful service to society.",
+mission:"To provide visionary leadership that transforms FUTO into a technology-driven and globally competitive university founded on academic excellence, impactful research, ethical leadership, innovation and strategic collaboration.",
+coreValues:["Integrity","Excellence","Teamwork","Innovation","Collaboration"],
+mantra:"Innovating and Driving Technology for Service",
+slogan:"FUTO. The Pioneer. The Innovator. To Serve.",
+strategicGoals:["Enhance quality teaching, learning, mentorship and academic excellence.","Advance research, innovation, entrepreneurship and global competitiveness.","Drive digital transformation, ICT integration and efficient service delivery.","Strengthen infrastructure, utilities, security and a sustainable campus environment.","Expand strategic partnerships, stakeholder engagement and revenue generation.","Enhance governance, financial management, human resources and institutional efficiency."],
+blueprintDate:"13 September 2026",
+source:"https://futo.edu.ng/news/unveiled-prof-dozie-s-blueprint-for-futo"
+},
+feesInfo:{
+officialPortal:"https://portal.futo.edu.ng/",
+summary:"Use the student portal to generate the fee invoice for your own student category and academic session. Amounts may vary by programme, level, session, and other applicable charges.",
+rules:["Do not pay an amount quoted in a chat group or by an unofficial agent without matching it to your portal invoice.","Check the invoice description, session, student identity and payment instructions before proceeding.","Keep your bank/payment evidence and portal receipt.","For a payment or portal discrepancy, contact the official FUTO ICT/Bursary channel listed on FUTO’s website; do not share your password or OTP."],
+scholarshipStatus:"No complete current FUTO scholarship catalogue with eligibility, award values and deadlines was verified for this release.",
+opportunities:["The official FUTO homepage has listed Erasmus+ exchange opportunities. Check the live notice for eligibility, host institution, deadline and application form.","University, federal, state, foundation and external scholarship calls can have separate rules and closing dates. Confirm each call with its issuing organisation."]
+},
+policyDocs:[
+{title:"Artificial Intelligence (AI) Policy Guidelines — 2026",detail:"Guidelines for responsible AI use in teaching, research and administration. Includes risk classification, review, data protection and accountability.",url:"https://futo.edu.ng/documents/futo-ai-policy-2026.pdf",kind:"Direct official PDF"},
+{title:"Nigeria Education Repository and Databank (NERD) Policy",detail:"National policy document linked from FUTO’s official website.",url:"https://cms.futo.edu.ng/uploads/NERD_policy_a0e8b63226.pdf",kind:"Direct official PDF"},
+{title:"Quality Assurance Policy",detail:"Listed in FUTO’s official University Policies & Documents section. Open the official homepage to access the current file.",url:"https://futo.edu.ng/",kind:"Official homepage listing"},
+{title:"Research Policy (Reviewed)",detail:"Listed in FUTO’s official University Policies & Documents section.",url:"https://futo.edu.ng/",kind:"Official homepage listing"},
+{title:"ICT Policy",detail:"Listed in FUTO’s official University Policies & Documents section.",url:"https://futo.edu.ng/",kind:"Official homepage listing"},
+{title:"SERVICOM Service Charter",detail:"University service-delivery charter listed on FUTO’s official website.",url:"https://futo.edu.ng/",kind:"Official homepage listing"},
+{title:"FUTOSpace Policy",detail:"Referenced by FUTO’s AI Policy as a related university instrument; direct current public file not confirmed here.",url:"https://futo.edu.ng/",kind:"Referenced policy"}
+],
+welfareInfo:{
+health:"FUTO's official news reported the University's Department of Health Services and medical centre in a September 2026 story. The available public source did not provide a verified student-facing emergency telephone number, clinic opening schedule or complete referral procedure for this guide.",
+sug:"The university reported the inauguration of its 28th democratically elected Students' Union Government in September 2026. The report identifies the executive team and Student Affairs context.",
+redCross:"FUTO and the Nigerian Red Cross announced a proposed Students' Hostel Health Emergency Response Unit in 2026. The report described a proposal and follow-up work, not proof that a 24-hour response service is already operational.",
+contactsNote:"No unverified emergency phone numbers are published in this guide. For urgent medical or safety needs, seek help directly from the University's on-campus personnel or the relevant local emergency service.",
+links:[
+{title:"FUTO Student Union Government inauguration",url:"https://futo.edu.ng/news/new-futo-sug-inaugurated-tasked-on-accountability-service",detail:"Official announcement about the elected SUG executives."},
+{title:"Hostel Health Emergency Response Unit proposal",url:"https://futo.edu.ng/news/futo-partners-red-cross-to-launch-hostel-health-emergency-response-unit-1",detail:"Official report about the FUTO–Red Cross proposal; not an operational service directory."},
+{title:"FUTO–FUTHO medical education collaboration",url:"https://futo.edu.ng/news/futo-futho-deepen-collaboration-to-strengthen-medical-education",detail:"Official report on clinical training collaboration."}
+]
+},
+careerInfo:{
+vacancies:[{title:"Head, Internal Audit and Control",category:"Non-academic",date:"26 August 2026"},{title:"Banking Officer (ICT)",category:"Non-academic",date:"26 August 2026"},{title:"Credit and Marketing Officer",category:"Non-academic",date:"26 August 2026"}],
+vacancyNote:"These roles appeared on FUTO’s homepage vacancy panel when checked in December 2026, with an August 2026 listing date. Their current application status and deadlines were not independently confirmed; do not assume they are still open.",
+alumni:"FUTO Alumni Association is described by the university as the umbrella association for FUTO graduates, with chapters in major Nigerian cities and in the diaspora, as well as graduating-year and class groups.",
+alumniSource:"https://resources.futo.edu.ng/about-us/",
+jobsSource:"https://futo.edu.ng/"
+},
+events:[
+{date:"16 July 2026",title:"One Day Research Findings Workshop",detail:"Workshop on determinants of growth and employment generation of SMEs in South East Nigeria.",source:"https://futo.edu.ng/all-events"},
+{date:"6 June 2026",title:"38th Convocation Ceremony",detail:"Convocation ceremony listed on the university’s events page.",source:"https://futo.edu.ng/all-events"},
+{date:"25 April 2026",title:"37th Public Lecture",detail:"A dialogue with Aliko Dangote on enterprise and leadership.",source:"https://futo.edu.ng/all-events"},
+{date:"18 March 2026",title:"TISC FUTO Inauguration and Workshop",detail:"Inauguration and workshop on intellectual property management and technology transfer.",source:"https://futo.edu.ng/all-events"}
+],
 availability:[
 {area:"Complete undergraduate and postgraduate programme inventory",status:"In progress",detail:"Public programme lists differ by directory and admissions office. Reconciliation is required before claiming a complete catalogue."},
 {area:"Programme-specific UTME and O’Level requirements",status:"Session-specific",detail:"Must be checked against the current JAMB brochure and current FUTO advertisement for each course."},
@@ -122,6 +173,14 @@ sources:[
 {name:"FUTO online services",type:"Official university subdomain",url:"https://services.futo.edu.ng/",use:"eLearning and transcript services."},
 {name:"FUTO Resources — Hostel process",type:"Official university resources",url:"https://resources.futo.edu.ng/news/futo-hostel-fees-process-flow/",use:"Hostel reservation and payment sequence."},
 {name:"FUTO Resources — New student registration",type:"Official university resources",url:"https://resources.futo.edu.ng/news/registration-procedure-for-freshmen-new-students/",use:"Clearance, hostel, course registration and results."},
-{name:"Approximate FUTO campus location",type:"Third-party reference — provisional",url:"https://goedu.ng/institutions/universities/federal/imo/federal-university-of-technology-owerri/location/",use:"Approximate map point only; not an authoritative survey."}
+{name:"Approximate FUTO campus location",type:"Third-party reference — provisional",url:"https://goedu.ng/institutions/universities/federal/imo/federal-university-of-technology-owerri/location/",use:"Approximate map point only; not an authoritative survey."},
+{name:"FUTO Vice-Chancellor's strategic blueprint",type:"Official university news",url:"https://futo.edu.ng/news/unveiled-prof-dozie-s-blueprint-for-futo",use:"Current vision, mission, core values and six strategic goals."},
+{name:"FUTO University Policies & Documents",type:"Official university homepage",url:"https://futo.edu.ng/",use:"Official policy collection including AI, Quality Assurance, Research, ICT and SERVICOM."},
+{name:"FUTO Artificial Intelligence Policy 2026",type:"Official university PDF",url:"https://futo.edu.ng/documents/futo-ai-policy-2026.pdf",use:"AI deployment, risk classification, human review, privacy, security and governance."},
+{name:"Nigeria Education Repository and Databank Policy",type:"Official FUTO-hosted PDF",url:"https://cms.futo.edu.ng/uploads/NERD_policy_a0e8b63226.pdf",use:"National repository policy referenced by the university."},
+{name:"FUTO Events",type:"Official university website",url:"https://futo.edu.ng/all-events",use:"University events archive."},
+{name:"FUTO Alumni overview",type:"Official university resources",url:"https://resources.futo.edu.ng/about-us/",use:"FUTO Alumni Association overview and chapters."},
+{name:"FUTO SUG inauguration",type:"Official university news",url:"https://futo.edu.ng/news/new-futo-sug-inaugurated-tasked-on-accountability-service",use:"Current elected SUG information as of September 2026."},
+{name:"FUTO and Red Cross hostel health response proposal",type:"Official university news",url:"https://futo.edu.ng/news/futo-partners-red-cross-to-launch-hostel-health-emergency-response-unit-1",use:"Announced proposal; not an operational emergency hotline."}
 ]
 };
