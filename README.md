@@ -70,3 +70,5 @@ FUTO Central is a separate repository and application. It does not modify or dep
 - Careers/vacancies and FUTO Alumni Association information, with notice-date cautions.
 - Historical events archive and a local knowledge finder. The knowledge finder searches the published local guide; it is not an AI chatbot or live university API.
 - The current Vice-Chancellor's 2026 strategic blueprint is sourced to FUTO's official news publication.
+
+- FUTO's FUTOSpace open-access repository link and the reported 2026 Student Union executive snapshot.
