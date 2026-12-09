@@ -71,13 +71,14 @@ serviceLinks:[
 {name:"FUTO staff portal",url:"https://staff.futo.edu.ng/",detail:"Staff directory and university staff information."},
 {name:"FUTO online services",url:"https://services.futo.edu.ng/",detail:"eLearning, transcripts, records and online services."},
 {name:"FUTO eLearning",url:"https://services.futo.edu.ng/elearning",detail:"University eLearning service."},
+{name:"FUTOSpace Repository",url:"https://repository.futo.edu.ng/",detail:"FUTO’s open-access repository for scholarly and intellectual outputs."},
 {name:"eTranscript services",url:"https://services.futo.edu.ng/etranscripts",detail:"Transcript request and progress tracking."},
 {name:"FUTO news",url:"https://futo.edu.ng/news",detail:"Official university news and announcements."},
 {name:"FUTO academic calendar",url:"https://futo.edu.ng/academic-calendar",detail:"Current academic-session dates and official calendar."},
 {name:"FUTO Admissions",url:"https://futo.edu.ng/Admissions/",detail:"Official admission routes, screening information and candidate guidance."}
 ],
 news:[
-{date:"9 November 2026",title:"FUTO orients new staff on administrative procedures and work ethics",summary:"The university reported an orientation programme for new employees on administrative structure, procedures, responsibilities and expectations.",url:"https://futo.edu.ng/news"},
+{date:"11 November 2026",title:"FUTO orients new staff on administrative procedures and work ethics",summary:"The one-day orientation workshop took place on 3 November 2026 and covered the University’s administrative structure, procedures, rules and expected professional conduct.",url:"https://futo.edu.ng/news/futo-orientates-new-staff-on-administrative-procedures-work-ethics"},
 {date:"6 November 2026",title:"FUTO and UNIDO explore a Centre of Excellence in Prosthetics and Orthotics",summary:"A reported collaboration builds on donated 3D-printed prosthetic technology and a proposed assistive-device innovation hub.",url:"https://futo.edu.ng/news"},
 {date:"6 November 2026",title:"FUTO trains staff on data protection compliance",summary:"The university reported training focused on institutional data management and data-protection practices.",url:"https://futo.edu.ng/news"},
 {date:"6 November 2026",title:"Governing Council ratifies appointments of three Deputy Vice-Chancellors",summary:"An official university news item reported Council ratification of the appointments.",url:"https://futo.edu.ng/news"},
@@ -128,7 +129,8 @@ policyDocs:[
 ],
 welfareInfo:{
 health:"FUTO's official news reported the University's Department of Health Services and medical centre in a September 2026 story. The available public source did not provide a verified student-facing emergency telephone number, clinic opening schedule or complete referral procedure for this guide.",
-sug:"The university reported the inauguration of its 28th democratically elected Students' Union Government in September 2026. The report identifies the executive team and Student Affairs context.",
+sug:"The university reported the inauguration of its 28th democratically elected Students' Union Government on 28 August 2026, following an electronic election on 20 August 2026. This is a dated snapshot, not a live office contact list.",
+sugExecutives:[{name:"Comrade Richmond Ebubechukwu Obasi",role:"President"},{name:"Okolie Chinaemerem Eziaha",role:"Vice-President"},{name:"Chukwuemeka Silas Ifeanyichukwu",role:"Secretary-General"},{name:"Okorie Precious Nnenna",role:"Assistant Secretary-General"},{name:"Enyinnaya Kingsley Apugo",role:"Financial Secretary"},{name:"Kalagbor C. David",role:"PRO / Director of Information"},{name:"Daniel Chioma Esther",role:"Treasurer"},{name:"Nwachukwu Elochukwu Justus",role:"Director of Sports"},{name:"Ibeakanma Uzodinma",role:"Director of Health"},{name:"Orji Chidiebere Ndukwe",role:"Director of Transport"},{name:"Dominic Favour Meshach",role:"Director of Socials"},{name:"Ishiukwu Amaechi Joseph",role:"Director of Welfare"}],
 redCross:"FUTO and the Nigerian Red Cross announced a proposed Students' Hostel Health Emergency Response Unit in 2026. The report described a proposal and follow-up work, not proof that a 24-hour response service is already operational.",
 contactsNote:"No unverified emergency phone numbers are published in this guide. For urgent medical or safety needs, seek help directly from the University's on-campus personnel or the relevant local emergency service.",
 links:[
@@ -181,6 +183,7 @@ sources:[
 {name:"FUTO Events",type:"Official university website",url:"https://futo.edu.ng/all-events",use:"University events archive."},
 {name:"FUTO Alumni overview",type:"Official university resources",url:"https://resources.futo.edu.ng/about-us/",use:"FUTO Alumni Association overview and chapters."},
 {name:"FUTO SUG inauguration",type:"Official university news",url:"https://futo.edu.ng/news/new-futo-sug-inaugurated-tasked-on-accountability-service",use:"Current elected SUG information as of September 2026."},
+{name:"FUTOSpace Open Access Repository",type:"Official FUTO repository",url:"https://repository.futo.edu.ng/",use:"FUTO scholarly and intellectual outputs."},
 {name:"FUTO and Red Cross hostel health response proposal",type:"Official university news",url:"https://futo.edu.ng/news/futo-partners-red-cross-to-launch-hostel-health-emergency-response-unit-1",use:"Announced proposal; not an operational emergency hotline."}
 ]
 };
