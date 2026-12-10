@@ -384,3 +384,62 @@ body:before{content:"";position:fixed;z-index:70;left:0;top:0;height:2px;width:c
 }
 @media(max-width:390px){.campus-film-stage{height:53svh;min-height:330px}.scene-hud-bottom strong{font-size:15px}.scene-drag-hint{display:none}.hero-trustline{flex-wrap:wrap}.film-intro h1{font-size:42px}.film-chapter h2{font-size:35px}}
 @media(prefers-reduced-motion:reduce){.home-dashboard [data-reveal]{opacity:1;transform:none;transition:none}#pageContent .motion-reveal{opacity:1;transform:none;transition:none}#pageContent.route-enter{animation:none}.explore-card,.service-tile{transition:none}.scene-photo-reference{transition:none}}
+
+/* Mobile: keep the real Senate Building in view while the story scrolls */
+@media(max-width:760px){
+ .campus-film-section{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto;
+  min-height:0;
+  overflow:visible;
+ }
+ .campus-film-stage{
+  grid-area:1/1;
+  position:sticky;
+  top:64px;
+  align-self:start;
+  height:49svh;
+  min-height:315px;
+  max-height:480px;
+  z-index:0;
+  margin-bottom:-49svh;
+ }
+ .campus-film-story{
+  grid-area:1/1;
+  position:relative;
+  z-index:3;
+  padding:0 19px;
+  margin-top:49svh;
+  border:0;
+  background:transparent;
+  pointer-events:none;
+ }
+ .film-chapter{
+  min-height:86svh;
+  padding:55px 0 62px;
+  pointer-events:auto;
+  background:linear-gradient(180deg,rgba(6,19,15,.58) 0%,rgba(7,24,17,.94) 18%,rgba(7,24,17,.99) 100%);
+  border-bottom:1px solid rgba(221,237,226,.12);
+ }
+ .film-intro{
+  min-height:91svh;
+  padding-top:37svh;
+  background:linear-gradient(180deg,transparent 0%,rgba(6,19,15,.3) 12%,rgba(7,24,17,.96) 34%,#071811 100%);
+ }
+ .scene-photo-reference{top:64px;right:12px;width:128px}
+ .scene-photo-reference img{height:54px}
+ .scene-location-stamp{top:23px;left:14px}
+ .scene-hud{left:13px;right:13px}
+ .scene-hud-bottom{bottom:14px}
+ .scene-hud-bottom strong{font-size:16px}
+ .scene-model-note{right:13px;bottom:58px}
+ .home-dashboard{position:relative;z-index:4;background:var(--night)}
+}
+@media(max-width:390px){
+ .campus-film-stage{height:47svh;min-height:295px;margin-bottom:-47svh}
+ .campus-film-story{margin-top:47svh}
+ .film-intro{padding-top:35svh}
+ .scene-photo-reference{width:116px}
+ .scene-hud-bottom strong{font-size:14px}
+}
