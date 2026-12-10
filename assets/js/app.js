@@ -5,38 +5,30 @@ const head=(tag,title,desc,action="")=>'<div class="page-heading"><div><div clas
 const card=(t,d,x="")=>'<article class="info-card"><h3>'+esc(t)+'</h3><p>'+esc(d)+'</p>'+x+'</article>';
 const quick=(p,i,t,d)=>'<a class="quick-action" href="#'+p+'"><span class="quick-ico">'+i+'</span><b>'+t+'</b><small>'+d+'</small></a>';
 let schoolQuery="",newsQuery="";
-function home(){return '<div class="home-experience">'+
-'<section class="hero-immersive" id="homeHero">'+
-'<div class="hero-atmosphere"></div><div class="hero-gridline"></div>'+
-'<div class="hero-layout">'+
-'<div class="hero-copy">'+
-'<div class="hero-kicker"><span class="signal-dot"></span><span>FEDERAL UNIVERSITY OF TECHNOLOGY, OWERRI</span></div>'+
-'<div class="hero-overline">A NEW WAY TO EXPERIENCE YOUR UNIVERSITY</div>'+
-'<h1>Think boldly.<br><em>Build what’s next.</em></h1>'+
-'<p class="hero-description">One connected place to explore your FUTO journey — from admissions and academic programmes to campus life, research and the services that move you forward.</p>'+
-'<div class="hero-actions"><a class="hero-cta-primary" href="#admissions">Explore FUTO <span>↗</span></a><a class="hero-cta-secondary" href="#academics"><span class="play-symbol">⌕</span> Discover programmes</a></div>'+
-'<div class="hero-trustline"><span class="trust-mark">FC</span><span><strong>FUTO CENTRAL</strong><small>Your independent university guide</small></span><i></i><span class="trust-location">IHIAGWA · OWERRI · NIGERIA</span></div>'+
+function home(){return '<section class="campus-film-section" id="campusFilm">'+
+'<div class="campus-film-stage" id="futoSceneStage" aria-label="Interactive 3D reconstruction of the real FUTO Senate Building, based on a published FUTO photograph">'+
+'<div class="scene-fallback"><img src="https://resources.futo.edu.ng/wp-content/uploads/2023/03/senate-building-1024x684.webp" alt="FUTO Senate Building, shown in an official FUTO Resources photograph"></div>'+
+'<canvas id="futo3dCanvas" aria-hidden="true"></canvas><div class="scene-vignette"></div>'+
+'<div class="scene-hud scene-hud-top"><span class="hud-live"><i></i> FUTO CAMPUS / 3D</span><span class="hud-model-number">01 — 04</span></div>'+
+'<div class="scene-photo-reference"><a href="https://resources.futo.edu.ng/about-us/" target="_blank" rel="noopener noreferrer"><img src="https://resources.futo.edu.ng/wp-content/uploads/2023/03/senate-building-1024x684.webp" alt="Original FUTO Senate Building photograph"><span><small>REAL CAMPUS REFERENCE</small><strong>FUTO Senate Building</strong><em>Official photograph ↗</em></span></a></div>'+
+'<div class="scene-location-stamp"><span class="stamp-dot"></span><span>FUTO · IHIAGWA · OWERRI</span></div>'+
+'<div class="scene-hud scene-hud-bottom"><div><small>RECOGNISABLE FUTO LANDMARK</small><strong>THE SENATE BUILDING</strong></div><span class="scene-drag-hint"><b>↔</b> DRAG TO ORBIT</span></div>'+
+'<div class="scene-crosshair" aria-hidden="true"><i></i><b></b><i></i></div>'+
+'<div class="scene-model-note">ILLUSTRATIVE 3D RECONSTRUCTION · NOT A MEASURED SURVEY</div>'+
 '</div>'+
-'<div class="hero-visual" id="futoSceneStage" aria-label="Interactive conceptual 3D architectural study inspired by a modern university campus">'+
-'<div class="scene-fallback"><img src="https://cms.futo.edu.ng/uploads/Whats_App_Image_2024_11_29_at_05_41_32_a5c7f464_02a76a7f53.jpg" alt="Federal University of Technology, Owerri campus entrance"></div>'+
-'<canvas id="futo3dCanvas" aria-hidden="true"></canvas>'+
-'<div class="scene-hud scene-hud-top"><span class="hud-live"><i></i> LIVE 3D EXPERIENCE</span><span class="hud-coordinates">05°23′N&nbsp; 06°59′E</span></div>'+
-'<div class="scene-hud scene-hud-bottom"><div><small>CONCEPT MODEL / NOT A SURVEYED CAMPUS BUILDING</small><strong>THE FUTURE, BUILT HERE.</strong></div><span class="scene-drag-hint"><b>↔</b> DRAG TO EXPLORE</span></div>'+
-'<div class="scene-annotation annotation-one"><i></i><span><small>15 LEVELS</small><strong>Ideas in motion</strong></span></div>'+
-'<div class="scene-annotation annotation-two"><i></i><span><small>FUTO SPIRIT</small><strong>Technology · Impact</strong></span></div>'+
-'<div class="floating-glass glass-top"><span class="glass-icon">✳</span><span><small>ESTABLISHED</small><strong>1980</strong></span></div>'+
-'<div class="floating-glass glass-bottom"><span class="glass-pulse"></span><span><small>ROOTED IN</small><strong>Innovation & discovery</strong></span></div>'+
-'<div class="scene-corner-mark">FC<span> / ILLUSTRATIVE 3D STUDY</span></div>'+
-'</div></div>'+
-'<div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / OVERVIEW</span></div>'+
-'</section>'+
+'<div class="campus-film-story">'+
+'<article class="film-chapter film-intro" data-film-step="0"><span class="hero-kicker"><i class="signal-dot"></i> FEDERAL UNIVERSITY OF TECHNOLOGY, OWERRI</span><span class="hero-overline">TECHNOLOGY FOR SERVICE</span><h1>A campus built<br>to shape <em>what’s next.</em></h1><p class="hero-description">Explore FUTO through an immersive university experience. Meet a real campus landmark in 3D, then move through the admissions, academic and student information that matters.</p><div class="hero-actions"><a class="hero-cta-primary" href="#admissions">Start your FUTO journey <span>↗</span></a><a class="hero-cta-secondary" href="#academics">Explore programmes <span>⌕</span></a></div><div class="hero-trustline"><span class="trust-mark">FC</span><span><strong>FUTO CENTRAL</strong><small>Your independent university guide</small></span><i></i><span class="trust-location">IHIAGWA · OWERRI · NIGERIA</span></div><div class="film-scroll-cue"><span class="scroll-cue-line"></span> SCROLL TO MOVE AROUND THE BUILDING</div></article>'+
+'<article class="film-chapter" data-film-step="1"><span class="chapter-index">01 / THE LANDMARK</span><span class="section-eyebrow">A RECOGNISABLE PART OF FUTO</span><h2>The FUTO<br><em>Senate Building.</em></h2><p>The 3D reconstruction is based on the actual Senate Building shown in FUTO’s published photograph: a taller central administration block, connected lower wings, dark rooflines, blue-tinted windows and a landscaped approach.</p><p class="chapter-note">This is an illustrative reconstruction from a public photograph, not an architectural survey. Exact dimensions and sides not visible in the source photograph are not claimed.</p><a class="chapter-link" href="https://resources.futo.edu.ng/about-us/" target="_blank" rel="noopener">View the official FUTO reference <span>↗</span></a></article>'+
+'<article class="film-chapter" data-film-step="2"><span class="chapter-index">02 / THE UNIVERSITY</span><span class="section-eyebrow">ROOTED IN OWERRI</span><h2>More than a<br><em>place to study.</em></h2><p>FUTO was established in 1980. Its permanent site was approved in 1982, and the Otamiri River traverses the university site from north to south, contributing to its distinctive landscape.</p><p class="chapter-note">Ihiagwa · Owerri West · Imo State, Nigeria.</p><a class="chapter-link" href="https://futo.edu.ng/history" target="_blank" rel="noopener">Explore FUTO’s history <span>↗</span></a></article>'+
+'<article class="film-chapter" data-film-step="3"><span class="chapter-index">03 / YOUR FUTO JOURNEY</span><span class="section-eyebrow">MOVE WITH CONFIDENCE</span><h2>Find your next<br><em>step at FUTO.</em></h2><p>From admission routes and course directories to student procedures, academic dates and official services, FUTO Central brings key public information together.</p><div class="chapter-actions"><a class="hero-cta-primary" href="#admissions">Explore admissions <span>↗</span></a><a class="hero-cta-secondary" href="#campus">Open campus guide <span>↗</span></a></div></article>'+
+'</div></section>'+
 '<div class="home-dashboard">'+
 '<section class="stat-ribbon" data-reveal><div class="stat-ribbon-intro"><span class="section-eyebrow">FUTO AT A GLANCE</span><strong>A university built<br>for what comes next.</strong></div>'+
 '<div class="ribbon-stat"><strong data-count="1980">0</strong><span>Year established</span></div>'+
-'<div class="ribbon-stat"><strong data-count="'+D.admissionSchools.length+'">0</strong><span>Admission programme groups</span></div>'+
-'<div class="ribbon-stat"><strong data-count="'+D.academicDirectory.categories.length+'">0</strong><span>Public directory school groups</span></div>'+
+'<div class="ribbon-stat"><strong data-count="11">0</strong><span>Admission programme groups</span></div>'+
+'<div class="ribbon-stat"><strong data-count="16">0</strong><span>Public directory school groups</span></div>'+
 '<div class="ribbon-stat"><strong>Owerri</strong><span>Imo State, Nigeria</span></div></section>'+
-'<section class="home-section explore-section" data-reveal><div class="section-heading"><div><span class="section-eyebrow">YOUR NEXT STEP STARTS HERE</span><h2>Explore your FUTO.</h2><p>Everything important, organised around the way students actually use it.</p></div><span class="section-number">01 — DISCOVER</span></div>'+
+'<section class="home-section explore-section" data-reveal><div class="section-heading"><div><span class="section-eyebrow">YOUR NEXT STEP STARTS HERE</span><h2>Explore your FUTO.</h2><p>Everything important, organised around the way students actually use it.</p></div><span class="section-number">04 — DISCOVER</span></div>'+
 '<div class="explore-grid">'+
 '<a class="explore-card explore-feature" href="#admissions"><span class="explore-number">01 / ADMISSIONS</span><span class="explore-icon">↗</span><h3>Your journey<br>starts here.</h3><p>Understand entry routes, screening steps and where to confirm the latest requirements.</p><span class="explore-link">Explore admissions <b>↗</b></span><div class="card-ambient ambient-gold"></div></a>'+
 '<a class="explore-card" href="#academics"><span class="explore-number">02 / ACADEMICS</span><span class="explore-icon">⌘</span><h3>Find your<br>field of study.</h3><p>Browse schools, departments and admission-facing programme groups.</p><span class="explore-link">Browse programmes <b>↗</b></span><div class="card-ambient ambient-green"></div></a>'+
@@ -59,8 +51,8 @@ function home(){return '<div class="home-experience">'+
 '<div class="calendar-feature-list">'+D.calendar.slice(6,10).map(x=>'<article class="calendar-feature"><span class="calendar-date">'+esc(x.date.split(" ").slice(0,2).join(" "))+'</span><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.type)+'</small></div><span>↗</span></article>').join("")+'</div>'+link("https://futo.edu.ng/academic-calendar","Confirm dates on FUTO website","news-source-link")+
 '<div class="calendar-caution"><strong>Dates can change.</strong><span>Always verify academic plans with the latest Registrar-approved calendar.</span></div></div></div></section>'+
 '<section class="home-finale" data-reveal><div><span class="section-eyebrow">KEEP MOVING FORWARD</span><h2>Make your next<br><em>move count.</em></h2><p>Find the information you need, verify it with the official source and take your next step with confidence.</p></div><a href="#knowledge" class="finale-button">Find what you need <span>↗</span></a><div class="finale-mark">FC</div></section>'+
-'<div class="home-disclaimer"><span><i></i> INDEPENDENT UNIVERSITY GUIDE</span><p>FUTO Central is not the official FUTO portal. Admissions, payments, registration and university decisions remain with FUTO and JAMB. Always confirm session-sensitive details through official sources.</p></div>'+
-'</div></div>';}
+'<div class="home-disclaimer"><span><i></i> INDEPENDENT UNIVERSITY GUIDE</span><p>FUTO Central is not the official FUTO portal. The Senate Building model is reconstructed from an official FUTO photograph; dimensions and unseen sides are illustrative. Admissions, payments, registration and university decisions remain with FUTO and JAMB.</p></div>'+
+'</div>';}
 function admissions(){return head("ADMISSIONS & ENTRY","Find your route into FUTO","Understand the main entry routes, common requirements and official steps. The current FUTO advertisement and JAMB brochure remain the final authority.",link("https://futo.edu.ng/Admissions/","Official admissions page","btn btn-outline btn-small"))+
 '<div class="notice"><strong>Important for 2026/2027 applicants</strong>Do not rely on old cut-off marks or social-media claims. FUTO publishes session-specific minimum scores, screening windows and programme requirements in its current advertisement.</div><div class="content-section"><h2>Choose your admission route</h2><div class="grid-2">'+D.admissionRoutes.map((r,i)=>'<article class="info-card"><div class="feature-row"><div class="feature-icon">'+["✳","↗","▤","⌬"][i]+'</div><div><span class="tag">'+esc(r.level)+'</span><h3 style="margin-top:8px">'+esc(r.name)+'</h3></div></div><p>'+esc(r.description)+'</p><div class="steps">'+r.steps.map(s=>'<div class="step"><p>'+esc(s)+'</p></div>').join("")+'</div></article>').join("")+'</div></div>'+
 '<div class="content-section"><h2>General UTME requirements</h2><div class="panel"><div class="check-list">'+D.generalAdmission.map(x=>'<label class="checkline"><input type="checkbox"><span>'+esc(x)+'</span></label>').join("")+'</div><p class="small muted">Checklist only. It does not submit an application or certify eligibility.</p></div></div>'+
