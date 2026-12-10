@@ -443,3 +443,12 @@ body:before{content:"";position:fixed;z-index:70;left:0;top:0;height:2px;width:c
  .scene-photo-reference{width:116px}
  .scene-hud-bottom strong{font-size:14px}
 }
+
+@media(max-width:760px){
+ .campus-film-stage{margin-bottom:0}
+ .film-intro{padding-top:6svh}
+}
+@media(max-width:390px){
+ .campus-film-stage{margin-bottom:0}
+ .film-intro{padding-top:6svh}
+}
