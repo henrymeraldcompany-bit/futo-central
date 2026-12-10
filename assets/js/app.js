@@ -17,16 +17,16 @@ function home(){return '<div class="home-experience">'+
 '<div class="hero-actions"><a class="hero-cta-primary" href="#admissions">Explore FUTO <span>↗</span></a><a class="hero-cta-secondary" href="#academics"><span class="play-symbol">⌕</span> Discover programmes</a></div>'+
 '<div class="hero-trustline"><span class="trust-mark">FC</span><span><strong>FUTO CENTRAL</strong><small>Your independent university guide</small></span><i></i><span class="trust-location">IHIAGWA · OWERRI · NIGERIA</span></div>'+
 '</div>'+
-'<div class="hero-visual" id="futoSceneStage" aria-label="Interactive 3D architectural model of a modern FUTO-inspired campus building">'+
+'<div class="hero-visual" id="futoSceneStage" aria-label="Interactive conceptual 3D architectural study inspired by a modern university campus">'+
 '<div class="scene-fallback"><img src="https://cms.futo.edu.ng/uploads/Whats_App_Image_2024_11_29_at_05_41_32_a5c7f464_02a76a7f53.jpg" alt="Federal University of Technology, Owerri campus entrance"></div>'+
 '<canvas id="futo3dCanvas" aria-hidden="true"></canvas>'+
 '<div class="scene-hud scene-hud-top"><span class="hud-live"><i></i> LIVE 3D EXPERIENCE</span><span class="hud-coordinates">05°23′N&nbsp; 06°59′E</span></div>'+
-'<div class="scene-hud scene-hud-bottom"><div><small>ARCHITECTURAL STUDY / 01</small><strong>THE FUTURE, BUILT HERE.</strong></div><span class="scene-drag-hint"><b>↔</b> DRAG TO EXPLORE</span></div>'+
+'<div class="scene-hud scene-hud-bottom"><div><small>CONCEPT MODEL / NOT A SURVEYED CAMPUS BUILDING</small><strong>THE FUTURE, BUILT HERE.</strong></div><span class="scene-drag-hint"><b>↔</b> DRAG TO EXPLORE</span></div>'+
 '<div class="scene-annotation annotation-one"><i></i><span><small>15 LEVELS</small><strong>Ideas in motion</strong></span></div>'+
 '<div class="scene-annotation annotation-two"><i></i><span><small>FUTO SPIRIT</small><strong>Technology · Impact</strong></span></div>'+
 '<div class="floating-glass glass-top"><span class="glass-icon">✳</span><span><small>ESTABLISHED</small><strong>1980</strong></span></div>'+
 '<div class="floating-glass glass-bottom"><span class="glass-pulse"></span><span><small>ROOTED IN</small><strong>Innovation & discovery</strong></span></div>'+
-'<div class="scene-corner-mark">FC<span> / 3D CAMPUS SERIES</span></div>'+
+'<div class="scene-corner-mark">FC<span> / ILLUSTRATIVE 3D STUDY</span></div>'+
 '</div></div>'+
 '<div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / OVERVIEW</span></div>'+
 '</section>'+
