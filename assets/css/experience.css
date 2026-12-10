@@ -206,7 +206,7 @@ body{background:var(--night);color:var(--text);font-size:14px}
 .scene-fallback{position:absolute;inset:5% 0 4%;overflow:hidden;border-radius:20px;background:linear-gradient(150deg,#3c8dad,#aecbd0 52%,#29485b);opacity:1;transition:opacity .8s ease}
 .scene-fallback img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.05);opacity:.28;mix-blend-mode:soft-light}
 .scene-fallback:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,21,18,.24),transparent 50%),linear-gradient(0deg,rgba(5,21,18,.55),transparent 50%)}
-#futo3dCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s ease;outline:none;touch-action:pan-y}
+#futo3dCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s ease;outline:none;touch-action:pan-y;cursor:grab}#futo3dCanvas.is-dragging{cursor:grabbing}
 #futoSceneStage.webgl-ready #futo3dCanvas{opacity:1}
 #futoSceneStage.webgl-ready .scene-fallback{opacity:0}
 .scene-hud{position:absolute;z-index:5;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}

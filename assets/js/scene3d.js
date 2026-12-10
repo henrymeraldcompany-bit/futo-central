@@ -11,12 +11,13 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     if (activeScene && activeScene.stage === stage) return;
     if (activeScene) activeScene.destroy();
 
+    const lowPower = window.innerWidth < 760 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
-        antialias: window.devicePixelRatio < 2,
+        antialias: !lowPower && window.devicePixelRatio < 2,
         powerPreference: "high-performance"
       });
     } catch (error) {
@@ -24,12 +25,12 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 1.25 : 1.6));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.1 : 1.6));
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !lowPower;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
@@ -44,8 +45,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     scene.add(hemi);
     const sun = new THREE.DirectionalLight(0xffe4b7, 3.4);
     sun.position.set(-13, 24, 15);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.castShadow = !lowPower;
+    sun.shadow.mapSize.set(lowPower ? 512 : 1024, lowPower ? 512 : 1024);
     sun.shadow.camera.left = -22;
     sun.shadow.camera.right = 22;
     sun.shadow.camera.top = 24;
@@ -230,7 +231,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     building.add(orbit2);
 
     // Floating light-points create a subtle sense of air, scale and movement.
-    const particleCount = window.innerWidth < 760 ? 100 : 190;
+    const particleCount = lowPower ? 65 : 190;
     const particlePositions = new Float32Array(particleCount*3);
     const particlePhases = new Float32Array(particleCount);
     for (let i=0;i<particleCount;i++) {
@@ -249,6 +250,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     const cameraPointer = {x:0,y:0};
     let scrollProgress = 0;
     let raf = 0;
+    let lastRender = 0;
     let visible = true;
     let destroyed = false;
     const clock = new THREE.Clock();
@@ -286,13 +288,15 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       const h=Math.max(1,stage.clientHeight);
       camera.aspect=w/h;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<760?1.25:1.6));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,lowPower?1.1:1.6));
       renderer.setSize(w,h,false);
     }
-    function renderFrame() {
+    function renderFrame(now=0) {
       if (destroyed) return;
       raf=requestAnimationFrame(renderFrame);
       if (!visible || document.hidden) return;
+      if (lowPower && now-lastRender < 1000/30) return;
+      lastRender=now;
       const t=clock.getElapsedTime();
       const motion=reducedMotion?0:1;
       const targetY=pointer.drag+(cameraPointer.x*0.12)+(Math.sin(t*0.18)*0.08*motion);
@@ -333,13 +337,16 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     canvas.addEventListener("pointercancel",onPointerUp);
     window.addEventListener("resize",resize,{passive:true});
     window.addEventListener("scroll",onScroll,{passive:true});
-    const io=new IntersectionObserver(entries=>{
-      visible=entries.some(e=>e.isIntersecting);
-    },{threshold:0.01});
-    io.observe(stage);
+    let io=null;
+    if ("IntersectionObserver" in window) {
+      io=new IntersectionObserver(entries=>{
+        visible=entries.some(e=>e.isIntersecting);
+      },{threshold:0.01});
+      io.observe(stage);
+    }
     const baseCleanup=cleanup;
     cleanup=()=>{
-      io.disconnect();
+      if (io) io.disconnect();
       baseCleanup();
     };
     resize();

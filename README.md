@@ -14,11 +14,15 @@ A student-first public information guide for the Federal University of Technolog
 - 2026/2027 academic calendar highlights from the official calendar page.
 - Research/innovation highlights, selected official news and staff-portal snapshot.
 - Official link directory, source register, data coverage and information-quality notes.
+- Interactive Three.js architectural showcase with a draggable 3D building, pointer parallax, scroll response and motion-aware rendering.
+- Cinematic visual system with scroll reveals and perspective card interactions.
 - Installable PWA manifest and offline shell service worker.
 - GitHub Actions workflow for GitHub Pages.
 
 ## Important boundaries
 FUTO Central is an independent guide. It is not the official FUTO portal and does not control admissions, CAPS decisions, payments, course registration, hostel allocation, results or transcripts.
+
+The homepage's 3D campus building is a conceptual architectural illustration, not a surveyed or identified existing FUTO building. It loads a pinned Three.js module from jsDelivr; when WebGL or the CDN is unavailable, the page retains its campus-image fallback.
 
 This release is a static frontend:
 - No authentication or private student database.
@@ -42,6 +46,8 @@ The Pages workflow is included at .github/workflows/pages.yml. GitHub Pages may 
 - index.html — application shell.
 - assets/css/styles.css — responsive design system.
 - assets/js/app.js — navigation, views, filters, local search and checklist.
+- assets/js/scene3d.js — Three.js architectural model, pointer/scroll camera motion and homepage reveal effects.
+- assets/css/experience.css — cinematic theme, 3D stage and responsive interaction styling.
 - assets/js/data.js — structured content with source URLs and verification notes.
 - manifest.webmanifest and service-worker.js — PWA/offline shell.
 - docs/ — data governance, proposed data model and completion roadmap.
