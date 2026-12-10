@@ -25,8 +25,8 @@ function home(){return '<section class="campus-film-section" id="campusFilm">'+
 '<div class="home-dashboard">'+
 '<section class="stat-ribbon" data-reveal><div class="stat-ribbon-intro"><span class="section-eyebrow">FUTO AT A GLANCE</span><strong>A university built<br>for what comes next.</strong></div>'+
 '<div class="ribbon-stat"><strong data-count="1980">0</strong><span>Year established</span></div>'+
-'<div class="ribbon-stat"><strong data-count="11">0</strong><span>Admission programme groups</span></div>'+
-'<div class="ribbon-stat"><strong data-count="16">0</strong><span>Public directory school groups</span></div>'+
+'<div class="ribbon-stat"><strong data-count="'+D.admissionSchools.length+'">0</strong><span>Admission programme groups</span></div>'+
+'<div class="ribbon-stat"><strong data-count="'+D.academicDirectory.categories.length+'">0</strong><span>Public directory school groups</span></div>'+
 '<div class="ribbon-stat"><strong>Owerri</strong><span>Imo State, Nigeria</span></div></section>'+
 '<section class="home-section explore-section" data-reveal><div class="section-heading"><div><span class="section-eyebrow">YOUR NEXT STEP STARTS HERE</span><h2>Explore your FUTO.</h2><p>Everything important, organised around the way students actually use it.</p></div><span class="section-number">04 — DISCOVER</span></div>'+
 '<div class="explore-grid">'+
