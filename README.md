@@ -14,15 +14,16 @@ A student-first public information guide for the Federal University of Technolog
 - 2026/2027 academic calendar highlights from the official calendar page.
 - Research/innovation highlights, selected official news and staff-portal snapshot.
 - Official link directory, source register, data coverage and information-quality notes.
-- Interactive Three.js architectural showcase with a draggable 3D building, pointer parallax, scroll response and motion-aware rendering.
-- Cinematic visual system with scroll reveals and perspective card interactions.
+- Interactive Three.js reconstruction of the actual FUTO Senate Building, based on the official FUTO Resources photograph. The model includes the taller administration block, connected lower wing, pitched roofs, blue glazing, forecourt, landscaping and Nigerian flags; unseen dimensions and elevations are illustrative.
+- A sticky desktop campus scene with a scroll-linked orbit through four story chapters, plus manual drag-to-orbit interaction.
+- Motion throughout the site: scroll reveals, route transitions, perspective card interactions, global scroll progress and mobile/reduced-motion adjustments.
 - Installable PWA manifest and offline shell service worker.
 - GitHub Actions workflow for GitHub Pages.
 
 ## Important boundaries
 FUTO Central is an independent guide. It is not the official FUTO portal and does not control admissions, CAPS decisions, payments, course registration, hostel allocation, results or transcripts.
 
-The homepage's 3D campus building is a conceptual architectural illustration, not a surveyed or identified existing FUTO building. It loads a pinned Three.js module from jsDelivr; when WebGL or the CDN is unavailable, the page retains its campus-image fallback.
+The homepage 3D scene is an illustrative reconstruction of FUTO's actual Senate Building, based on the official FUTO Resources photograph at https://resources.futo.edu.ng/wp-content/uploads/2023/03/senate-building-1024x684.webp. It is not a measured architectural survey; unseen dimensions and elevations are approximations. The photograph is displayed alongside the model and remains as the fallback when WebGL or the Three.js CDN is unavailable.
 
 This release is a static frontend:
 - No authentication or private student database.

@@ -2,12 +2,14 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
 (() => {
   let activeScene = null;
-  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
   function mountScene() {
     const canvas = document.getElementById("futo3dCanvas");
     const stage = document.getElementById("futoSceneStage");
-    if (!canvas || !stage) return;
+    const film = document.getElementById("campusFilm");
+    if (!canvas || !stage || !film) return;
     if (activeScene && activeScene.stage === stage) return;
     if (activeScene) activeScene.destroy();
 
@@ -17,64 +19,70 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
-        antialias: !lowPower && window.devicePixelRatio < 2,
-        powerPreference: "high-performance"
+        antialias: !lowPower,
+        powerPreference: "high-performance",
+        stencil: false
       });
     } catch (error) {
-      console.warn("FUTO 3D scene unavailable; keeping the campus image fallback.", error);
+      stage.classList.add("photo-fallback");
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.1 : 1.6));
-    renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 1.45));
+    renderer.setSize(Math.max(1, stage.clientWidth), Math.max(1, stage.clientHeight), false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.16;
     renderer.shadowMap.enabled = !lowPower;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setClearColor(0x000000, 0);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x4388a8);
-    scene.fog = new THREE.FogExp2(0x4388a8, 0.012);
+    const camera = new THREE.PerspectiveCamera(42, stage.clientWidth / stage.clientHeight, 0.1, 240);
+    camera.position.set(39, 19, 52);
+    camera.lookAt(0, 4.5, 0);
 
-    const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.1, 180);
-    camera.position.set(21, 12.8, 25);
-    camera.lookAt(0, 6.5, 0);
-
-    const hemi = new THREE.HemisphereLight(0xdff7ff, 0x273d36, 2.0);
-    scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xffe4b7, 3.4);
-    sun.position.set(-13, 24, 15);
+    scene.add(new THREE.HemisphereLight(0xe9f5ec, 0x344738, 2.0));
+    const sun = new THREE.DirectionalLight(0xffe4bb, 3.2);
+    sun.position.set(-24, 31, 29);
     sun.castShadow = !lowPower;
     sun.shadow.mapSize.set(lowPower ? 512 : 1024, lowPower ? 512 : 1024);
-    sun.shadow.camera.left = -22;
-    sun.shadow.camera.right = 22;
-    sun.shadow.camera.top = 24;
-    sun.shadow.camera.bottom = -18;
-    sun.shadow.bias = -0.00025;
+    sun.shadow.camera.left = -48;
+    sun.shadow.camera.right = 48;
+    sun.shadow.camera.top = 44;
+    sun.shadow.camera.bottom = -38;
+    sun.shadow.bias = -0.0002;
     scene.add(sun);
-    const coolFill = new THREE.DirectionalLight(0x8ed5f0, 1.6);
-    coolFill.position.set(16, 10, -16);
-    scene.add(coolFill);
+    const skyFill = new THREE.DirectionalLight(0xa9d9e4, 1.15);
+    skyFill.position.set(28, 14, -24);
+    scene.add(skyFill);
 
     const world = new THREE.Group();
     scene.add(world);
     const building = new THREE.Group();
     world.add(building);
 
-    const concrete = new THREE.MeshStandardMaterial({color:0xcbd5d3, roughness:0.42, metalness:0.23});
-    const edgeConcrete = new THREE.MeshStandardMaterial({color:0xf1eee3, roughness:0.32, metalness:0.18});
-    const darkConcrete = new THREE.MeshStandardMaterial({color:0x34464a, roughness:0.65, metalness:0.35});
-    const glass = new THREE.MeshPhysicalMaterial({color:0x173b4d, roughness:0.16, metalness:0.62, transparent:true, opacity:0.91, clearcoat:1, clearcoatRoughness:0.12});
-    const bronze = new THREE.MeshStandardMaterial({color:0x986a38, roughness:0.26, metalness:0.78});
-    const warmGlass = new THREE.MeshBasicMaterial({color:0xffbb68});
-    const coolGlass = new THREE.MeshBasicMaterial({color:0x4d99b8});
-    const darkGlass = new THREE.MeshBasicMaterial({color:0x183b4d});
-    const groundMat = new THREE.MeshStandardMaterial({color:0x52696b, roughness:0.9, metalness:0.05});
-    const goldLine = new THREE.MeshBasicMaterial({color:0xe5bd79, transparent:true, opacity:0.8});
+    const wall = new THREE.MeshStandardMaterial({color:0xb9a17f,roughness:0.9});
+    const warmWall = new THREE.MeshStandardMaterial({color:0xcbb894,roughness:0.88});
+    const trim = new THREE.MeshStandardMaterial({color:0xe5d7bd,roughness:0.76});
+    const roofMat = new THREE.MeshStandardMaterial({color:0x2e3839,roughness:0.8,metalness:0.12,side:THREE.DoubleSide});
+    const roofEdge = new THREE.MeshStandardMaterial({color:0x4c5552,roughness:0.72});
+    const blueGlass = new THREE.MeshPhysicalMaterial({color:0x24546b,roughness:0.18,metalness:0.35,clearcoat:0.8,clearcoatRoughness:0.12});
+    const shadowGlass = new THREE.MeshStandardMaterial({color:0x173f50,roughness:0.28,metalness:0.18});
+    const darkTrim = new THREE.MeshStandardMaterial({color:0x5d5c50,roughness:0.76});
+    const asphalt = new THREE.MeshStandardMaterial({color:0x343a37,roughness:0.96});
+    const paving = new THREE.MeshStandardMaterial({color:0xb8b9aa,roughness:0.94});
+    const lawn = new THREE.MeshStandardMaterial({color:0x426546,roughness:1});
+    const hedge = new THREE.MeshStandardMaterial({color:0x2e593b,roughness:1});
+    const trunkMat = new THREE.MeshStandardMaterial({color:0x68523b,roughness:1});
+    const leafMats = [
+      new THREE.MeshStandardMaterial({color:0x28533b,roughness:1}),
+      new THREE.MeshStandardMaterial({color:0x416f48,roughness:1}),
+      new THREE.MeshStandardMaterial({color:0x315f40,roughness:1})
+    ];
 
-    function addBox(parent, w, h, d, material, x, y, z, cast=true, receive=true) {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), material);
+    function box(parent, width, height, depth, material, x, y, z, cast = true, receive = true) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(width,height,depth),material);
       mesh.position.set(x,y,z);
       mesh.castShadow = cast;
       mesh.receiveShadow = receive;
@@ -82,357 +90,402 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       return mesh;
     }
 
-    function makeFloorPlate(width, depth, projection, y, material, curve) {
-      const s = new THREE.Shape();
-      s.moveTo(-width/2, -depth/2 + 0.45);
-      s.lineTo(-width/2 + 0.25, -depth/2 + 0.12);
-      s.quadraticCurveTo(-width/2 + width*0.25, -depth/2 - projection*0.38, 0, -depth/2 - projection);
-      s.quadraticCurveTo(width/2 - width*0.24, -depth/2 - projection*0.42, width/2, -depth/2 + 0.12);
-      s.lineTo(width/2, depth/2);
-      s.lineTo(-width/2, depth/2);
-      s.closePath();
-      const g = new THREE.ExtrudeGeometry(s, {depth:0.2, bevelEnabled:true, bevelSegments:2, steps:1, bevelSize:0.045, bevelThickness:0.045});
-      g.rotateX(-Math.PI/2);
-      const plate = new THREE.Mesh(g, material);
-      plate.position.y = y;
-      plate.castShadow = true;
-      plate.receiveShadow = true;
-      building.add(plate);
-      const edge = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({color:0x9daead, transparent:true, opacity:0.24}));
-      edge.position.copy(plate.position);
-      building.add(edge);
-      return plate;
+    function gableRoof(parent, width, depth, eaves, peak, x, z) {
+      const a=[x-width/2,eaves,z-depth/2], b=[x+width/2,eaves,z-depth/2];
+      const c=[x+width/2,eaves,z+depth/2], d=[x-width/2,eaves,z+depth/2];
+      const e=[x-width/2,peak,z], f=[x+width/2,peak,z];
+      const values=[];
+      const tri=(p,q,r)=>values.push(...p,...q,...r);
+      const quad=(p,q,r,s)=>{tri(p,q,r);tri(p,r,s);};
+      quad(a,b,f,e);
+      quad(d,e,f,c);
+      tri(a,d,e);
+      tri(b,f,c);
+      const geometry=new THREE.BufferGeometry();
+      geometry.setAttribute("position",new THREE.Float32BufferAttribute(values,3));
+      geometry.computeVertexNormals();
+      const mesh=new THREE.Mesh(geometry,roofMat);
+      mesh.castShadow=true;
+      mesh.receiveShadow=true;
+      parent.add(mesh);
+      box(parent,width+0.55,0.17,0.3,roofEdge,x,eaves+0.03,z+depth/2,false,false);
+      box(parent,width+0.55,0.17,0.3,roofEdge,x,eaves+0.03,z-depth/2,false,false);
+      box(parent,0.22,0.18,depth+0.3,roofEdge,x-width/2,eaves+0.03,z,false,false);
+      box(parent,0.22,0.18,depth+0.3,roofEdge,x+width/2,eaves+0.03,z,false,false);
+      return mesh;
     }
 
-    // Main podium and glazed entrance hall.
-    addBox(building, 13.6, 2.2, 9.6, darkConcrete, 0, 1.35, 0);
-    addBox(building, 13.25, 1.86, 9.25, glass, 0, 1.48, 0, false, true);
-    addBox(building, 13.9, 0.26, 9.95, edgeConcrete, 0, 2.52, 0);
-    addBox(building, 13.85, 0.16, 10.05, bronze, 0, 2.68, 0, false, false);
-
-    // Entrance mullions and a warm-lit lobby.
-    for (let x=-5.9; x<=5.9; x+=1.18) {
-      addBox(building, 0.055, 1.65, 0.1, bronze, x, 1.45, 4.84, false, false);
+    function frontWindow(x,y,z,w,h,mat=blueGlass) {
+      box(building,w+0.22,h+0.18,0.15,trim,x,y,z,false,false);
+      box(building,w,h,0.08,mat,x,y,z+0.08,false,false);
+      box(building,0.055,h,0.035,trim,x,y,z+0.13,false,false);
+      box(building,w,0.055,0.035,trim,x,y,z+0.13,false,false);
     }
-    addBox(building, 1.65, 1.25, 0.05, warmGlass, -1.9, 1.45, 4.91, false, false);
-    addBox(building, 2.2, 1.25, 0.05, warmGlass, 1.8, 1.45, 4.91, false, false);
 
-    // The central tower: fifteen stacked curved balcony plates and continuous glazing.
-    const floors = 15;
-    const floorStep = 0.78;
-    const widthAt = floor => 11.25 - floor*0.045;
-    const depthAt = floor => 6.9 - floor*0.012;
-    addBox(building, 4.05, floors*floorStep, 5.8, darkConcrete, 0, 2.78 + floors*floorStep/2, -0.1);
-    addBox(building, 10.75, floors*floorStep - 0.38, 0.1, glass, 0, 2.85 + floors*floorStep/2, 3.32, false, false);
-    addBox(building, 0.28, floors*floorStep, 6.4, concrete, -5.2, 2.85 + floors*floorStep/2, -0.1, true, false);
-    addBox(building, 0.28, floors*floorStep, 6.4, concrete, 5.2, 2.85 + floors*floorStep/2, -0.1, true, false);
+    function sideWindow(x,y,z,w,h,side) {
+      box(building,0.15,h+0.18,w+0.22,trim,x,y,z,false,false);
+      box(building,0.08,h,w,blueGlass,x+(side>0?0.08:-0.08),y,z,false,false);
+      box(building,0.035,h,0.055,trim,x+(side>0?0.13:-0.13),y,z,false,false);
+    }
 
-    const windowGeometry = new THREE.BoxGeometry(0.48, 0.5, 0.055);
-    const windowCount = floors*16;
-    const panes = new THREE.InstancedMesh(windowGeometry, new THREE.MeshBasicMaterial({color:0xffffff}), windowCount);
-    const dummy = new THREE.Object3D();
-    const paneColors = [new THREE.Color(0xffc47a),new THREE.Color(0xf8a75e),new THREE.Color(0x4c91ad),new THREE.Color(0x254b5c)];
-    let paneIndex = 0;
-    for (let level=0; level<floors; level++) {
-      const y = 2.86 + level*floorStep + floorStep*0.5;
-      const w = widthAt(level);
-      for (let col=0; col<16; col++) {
-        const x = -w/2 + 0.43 + col*((w-0.86)/15);
-        dummy.position.set(x,y,3.38);
-        dummy.scale.set(1,1,1);
-        dummy.updateMatrix();
-        panes.setMatrixAt(paneIndex,dummy.matrix);
-        const warm = ((level*17 + col*7 + 3) % 9) < 4;
-        panes.setColorAt(paneIndex,paneColors[warm ? ((level+col)%2) : 2 + ((level+col)%2)]);
-        paneIndex++;
+    // The Senate Building silhouette follows the public FUTO photograph:
+    // a noticeably taller left-side administration block connected to a
+    // long, lower administrative wing, with dark sloping roofs and blue glazing.
+    // Proportions and unseen elevations are illustrative, not surveyed.
+    box(building,13.2,13.1,10.6,wall,-9.5,6.75,-0.7);
+    box(building,13.55,0.32,10.95,trim,-9.5,13.38,-0.7);
+    gableRoof(building,14.2,11.6,13.48,16.25,-9.5,-0.7);
+
+    // Long lower administrative wing, joined to the tower block.
+    box(building,27.5,6.4,9.1,warmWall,8.0,3.35,-0.35);
+    box(building,27.9,0.3,9.45,trim,8.0,6.63,-0.35);
+    gableRoof(building,28.7,10.0,6.77,9.4,8.0,-0.35);
+
+    // A lower wing receding behind the tall block gives the building depth.
+    box(building,11.0,5.9,8.7,wall,-16.0,3.1,-9.2);
+    box(building,11.4,0.25,9.0,trim,-16.0,6.15,-9.2);
+    gableRoof(building,12.0,9.5,6.28,8.55,-16.0,-9.2);
+
+    // Tall tower facade: vertical window bands and a prominent blue upper ribbon.
+    for(let row=0;row<3;row++){
+      const y=3.1+row*3.0;
+      for(let col=0;col<4;col++){
+        frontWindow(-14.0+col*3.0,y,4.66,1.72,1.55,row===2?blueGlass:shadowGlass);
       }
     }
-    panes.instanceMatrix.needsUpdate = true;
-    building.add(panes);
-
-    // Layered floor plates make the tower's balcony profile visible from the camera.
-    for (let level=0; level<floors; level++) {
-      const y = 2.78 + level*floorStep;
-      const w = widthAt(level);
-      const d = depthAt(level);
-      const projection = 0.62 + (level%3)*0.08;
-      makeFloorPlate(w,d,projection,y,level%3===0 ? edgeConcrete : concrete,projection);
-      if (level < floors-1) {
-        addBox(building,0.045,0.64,0.055,bronze,-w/2+0.36,y+0.43,3.33,false,false);
-        addBox(building,0.045,0.64,0.055,bronze,w/2-0.36,y+0.43,3.33,false,false);
+    for(let row=0;row<2;row++){
+      for(let col=0;col<3;col++){
+        sideWindow(-16.13,3.0+row*3.1,-4.3+col*3.25,1.7,1.55,-1);
       }
     }
 
-    // Slim vertical fins and roof crown.
-    for (let x=-4.8; x<=4.81; x+=2.4) {
-      addBox(building,0.07,floors*floorStep,0.13,bronze,x,2.8+floors*floorStep/2,3.48,false,false);
+    // Long wing's rhythm of rectangular windows and wall bays.
+    for(let row=0;row<2;row++){
+      for(let col=0;col<9;col++){
+        const x=-3.9+col*2.85;
+        frontWindow(x,1.78+row*2.9,4.27,1.3,1.15,row===1?blueGlass:shadowGlass);
+      }
     }
-    makeFloorPlate(10.7,6.8,0.4,2.78+floors*floorStep,edgeConcrete,0.4);
-    addBox(building,7.4,0.26,4.5,darkConcrete,0,2.78+floors*floorStep+0.44,0,false,false);
-
-    // Sky terraces, fine railings, and accent lights.
-    for (let level=1; level<floors; level+=3) {
-      const y = 2.95 + level*floorStep;
-      addBox(building,10.1,0.035,0.035,goldLine,0,y,4.14,false,false);
+    for(let col=0;col<6;col++){
+      sideWindow(21.83,1.9,-3.7+col*1.35,0.95,1.15,1);
     }
 
-    // Ground plane, approach road, pathways and subtle site-grid.
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(180,180),groundMat);
-    ground.rotation.x=-Math.PI/2;
-    ground.position.y=-0.14;
-    ground.receiveShadow=true;
-    world.add(ground);
-    const road = addBox(world,38,0.08,7,darkConcrete,0,-0.035,11,false,true);
-    const walkway = addBox(world,30,0.07,3,edgeConcrete,0,0.005,7.1,false,true);
-    const grid = new THREE.GridHelper(130,52,0x9ec5c0,0x89aeb1);
-    grid.position.y=-0.07;
-    grid.material.transparent=true;
-    grid.material.opacity=0.12;
-    world.add(grid);
-
-    // Abstract neighbouring campus blocks at low height to establish scale.
-    for (let i=0;i<7;i++) {
-      const x = (i-3)*5.4;
-      if (Math.abs(x)<7.5) continue;
-      const h = 1.8 + (i%3)*0.65;
-      const block = addBox(world,3.6,h,4.1,new THREE.MeshStandardMaterial({color:0x405b5e,roughness:0.8}),x,h/2,-8.5,false,true);
-      addBox(world,3.7,0.12,4.2,edgeConcrete,x,h+0.05,-8.5,false,false);
+    // Main entrance porch with square piers and a broad stepped platform.
+    box(building,9.5,0.42,1.7,trim,-9.4,4.0,5.5);
+    for(let col=0;col<5;col++){
+      const x=-13.0+col*1.8;
+      box(building,0.34,3.25,0.38,trim,x,2.2,5.9);
+      box(building,0.66,0.2,0.68,trim,x,3.92,5.9,false,false);
+      box(building,0.58,0.15,0.58,trim,x,0.56,5.9,false,false);
     }
+    box(building,7.2,0.28,1.5,darkTrim,-9.4,0.68,6.4,false,true);
+    box(building,8.0,0.2,1.1,paving,-9.4,0.43,7.25,false,true);
+    box(building,9.0,0.16,1.1,paving,-9.4,0.25,8.0,false,true);
 
-    // Low-poly landscaping trees.
-    const trunkMat = new THREE.MeshStandardMaterial({color:0x6d5940,roughness:1});
-    const leafMats = [
-      new THREE.MeshStandardMaterial({color:0x315d49,roughness:0.9}),
-      new THREE.MeshStandardMaterial({color:0x477d5a,roughness:0.9}),
-      new THREE.MeshStandardMaterial({color:0x244d3e,roughness:0.9})
-    ];
-    function addTree(x,z,scale) {
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08*scale,0.14*scale,1.15*scale,7),trunkMat);
-      trunk.position.set(x,0.55*scale,z);
+    // Plaque placed on the tower facade. The text is part of the 3D model.
+    const plaqueCanvas=document.createElement("canvas");
+    plaqueCanvas.width=900;
+    plaqueCanvas.height=180;
+    const plaqueContext=plaqueCanvas.getContext("2d");
+    plaqueContext.fillStyle="#203e32";
+    plaqueContext.fillRect(0,0,900,180);
+    plaqueContext.strokeStyle="#d9bd86";
+    plaqueContext.lineWidth=7;
+    plaqueContext.strokeRect(8,8,884,164);
+    plaqueContext.fillStyle="#f5ead2";
+    plaqueContext.textAlign="center";
+    plaqueContext.font="700 42px Arial";
+    plaqueContext.fillText("FEDERAL UNIVERSITY OF TECHNOLOGY",450,75);
+    plaqueContext.font="600 33px Arial";
+    plaqueContext.fillText("OWERRI  ·  SENATE BUILDING",450,128);
+    const plaqueTexture=new THREE.CanvasTexture(plaqueCanvas);
+    plaqueTexture.colorSpace=THREE.SRGBColorSpace;
+    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(8.7,1.74),new THREE.MeshBasicMaterial({map:plaqueTexture,side:THREE.DoubleSide}));
+    plaque.position.set(-9.5,5.15,4.77);
+    building.add(plaque);
+
+    // Forecourt, circular traffic island, curbs and approach.
+    const grounds=new THREE.Mesh(new THREE.PlaneGeometry(170,150),lawn);
+    grounds.rotation.x=-Math.PI/2;
+    grounds.position.set(0,-0.12,0);
+    grounds.receiveShadow=true;
+    world.add(grounds);
+    const forecourt=new THREE.Mesh(new THREE.PlaneGeometry(70,40),paving);
+    forecourt.rotation.x=-Math.PI/2;
+    forecourt.position.set(-3,0.01,13.4);
+    forecourt.receiveShadow=true;
+    world.add(forecourt);
+    const road=new THREE.Mesh(new THREE.RingGeometry(8.1,12.5,96),asphalt);
+    road.rotation.x=-Math.PI/2;
+    road.position.set(-5.0,0.06,20.8);
+    road.receiveShadow=true;
+    world.add(road);
+    const island=new THREE.Mesh(new THREE.CircleGeometry(8.0,72),lawn);
+    island.rotation.x=-Math.PI/2;
+    island.position.set(-5.0,0.08,20.8);
+    world.add(island);
+    const approach=new THREE.Mesh(new THREE.PlaneGeometry(9.0,19),paving);
+    approach.rotation.x=-Math.PI/2;
+    approach.position.set(-9.5,0.08,12.7);
+    world.add(approach);
+
+    // A tall evergreen in the foreground and campus trees to the sides.
+    function conifer(x,z,height) {
+      const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.25,height*0.32,8),trunkMat);
+      trunk.position.set(x,height*0.16,z);
       trunk.castShadow=true;
       world.add(trunk);
-      for (let n=0;n<3;n++) {
-        const crown = new THREE.Mesh(new THREE.IcosahedronGeometry((0.55+n*0.09)*scale,1),leafMats[n]);
-        crown.position.set(x+(n-1)*0.12*scale,1.2*scale+n*0.32*scale,z);
-        crown.castShadow=true;
-        world.add(crown);
+      for(let tier=0;tier<6;tier++){
+        const radius=height*(0.19-tier*0.022);
+        const cone=new THREE.Mesh(new THREE.ConeGeometry(radius,height*0.3,9),tier%2?leafMats[1]:leafMats[0]);
+        cone.position.set(x,height*(0.28+tier*0.12),z);
+        cone.castShadow=true;
+        world.add(cone);
       }
     }
-    [[-9,8,1.25],[-12,-1,1.6],[10,8,1.25],[13,-2,1.5],[-7,-10,1],[8,-11,1.1]].forEach(p=>addTree(p[0],p[1],p[2]));
-
-    // A thin architectural orbit: it rotates independently around the building.
-    const orbit = new THREE.Mesh(new THREE.TorusGeometry(9.2,0.025,8,160),new THREE.MeshBasicMaterial({color:0xf1d29b,transparent:true,opacity:0.62}));
-    orbit.rotation.x=Math.PI/2.35;
-    orbit.position.y=7.2;
-    building.add(orbit);
-    const orbit2 = new THREE.Mesh(new THREE.TorusGeometry(10.6,0.012,6,140),new THREE.MeshBasicMaterial({color:0x9de2ed,transparent:true,opacity:0.35}));
-    orbit2.rotation.set(1.06,0.2,0.4);
-    orbit2.position.y=6.3;
-    building.add(orbit2);
-
-    // Floating light-points create a subtle sense of air, scale and movement.
-    const particleCount = lowPower ? 65 : 190;
-    const particlePositions = new Float32Array(particleCount*3);
-    const particlePhases = new Float32Array(particleCount);
-    for (let i=0;i<particleCount;i++) {
-      particlePositions[i*3]=(Math.random()-0.5)*37;
-      particlePositions[i*3+1]=Math.random()*19;
-      particlePositions[i*3+2]=(Math.random()-0.5)*25;
-      particlePhases[i]=Math.random()*Math.PI*2;
+    conifer(-23,9.0,15.5);
+    conifer(25,8.5,7.5);
+    conifer(25,-9.0,6.2);
+    conifer(-27,-12.0,7.8);
+    for(const side of [-1,1]){
+      for(let i=0;i<7;i++){
+        const x=-14+i*4.1;
+        const bush=box(world,2.3,0.7,0.9,hedge,x,0.36,side===1?9.1:-7.0,true,true);
+        bush.rotation.y=side*0.025;
+      }
     }
-    const particleGeometry = new THREE.BufferGeometry();
+
+    // Nigerian flags on the building approach.
+    const flagCanvas=document.createElement("canvas");
+    flagCanvas.width=300;flagCanvas.height=180;
+    const flagCtx=flagCanvas.getContext("2d");
+    flagCtx.fillStyle="#008751";flagCtx.fillRect(0,0,100,180);
+    flagCtx.fillStyle="#ffffff";flagCtx.fillRect(100,0,100,180);
+    flagCtx.fillStyle="#008751";flagCtx.fillRect(200,0,100,180);
+    const flagTexture=new THREE.CanvasTexture(flagCanvas);
+    flagTexture.colorSpace=THREE.SRGBColorSpace;
+    const flags=[];
+    for(const x of [-4.0,2.2]){
+      const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.06,6.6,8),trim);
+      pole.position.set(x,3.3,11.0);
+      world.add(pole);
+      const geometry=new THREE.PlaneGeometry(1.75,1.05,12,5);
+      const flag=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({map:flagTexture,side:THREE.DoubleSide}));
+      flag.position.set(x+0.9,5.6,11.0);
+      flag.userData.base=geometry.attributes.position.array.slice();
+      world.add(flag);
+      flags.push(flag);
+    }
+
+    // Small, slow-moving atmosphere particles.
+    const particleCount=lowPower?38:105;
+    const particlePositions=new Float32Array(particleCount*3);
+    for(let i=0;i<particleCount;i++){
+      particlePositions[i*3]=(Math.random()-0.5)*75;
+      particlePositions[i*3+1]=1+Math.random()*19;
+      particlePositions[i*3+2]=(Math.random()-0.5)*55;
+    }
+    const particleGeometry=new THREE.BufferGeometry();
     particleGeometry.setAttribute("position",new THREE.BufferAttribute(particlePositions,3));
-    const particleMaterial = new THREE.PointsMaterial({color:0xffdca0,size:0.065,transparent:true,opacity:0.6,sizeAttenuation:true});
-    const particles = new THREE.Points(particleGeometry,particleMaterial);
+    const particles=new THREE.Points(particleGeometry,new THREE.PointsMaterial({color:0xffe2ad,size:lowPower?0.055:0.075,transparent:true,opacity:0.45,sizeAttenuation:true}));
     world.add(particles);
 
-    const pointer = {x:0,y:0,down:false,lastX:0,drag:0};
-    const cameraPointer = {x:0,y:0};
-    let scrollProgress = 0;
-    let raf = 0;
-    let lastRender = 0;
-    let visible = true;
-    let destroyed = false;
-    const clock = new THREE.Clock();
+    const pointer={down:false,lastX:0,dragAngle:0,x:0,y:0};
+    let scrollProgress=0;
+    let raf=0;
+    let lastFrame=0;
+    let visible=true;
+    let destroyed=false;
+    const clock=new THREE.Clock();
 
-    function onPointerMove(event) {
+    function updateScroll(){
+      const rect=film.getBoundingClientRect();
+      const distance=Math.max(1,film.offsetHeight-window.innerHeight);
+      scrollProgress=clamp(-rect.top/distance,0,1);
+      const index=Math.min(3,Math.floor(scrollProgress*4));
+      stage.dataset.chapter=String(index+1);
+      const hud=stage.querySelector(".hud-model-number");
+      if(hud)hud.textContent="0"+(index+1)+" — 04";
+    }
+    function pointerMove(event){
       const rect=stage.getBoundingClientRect();
-      const x=((event.clientX-rect.left)/rect.width)*2-1;
-      const y=((event.clientY-rect.top)/rect.height)*2-1;
-      cameraPointer.x=x;
-      cameraPointer.y=y;
-      if (pointer.down) {
+      pointer.x=((event.clientX-rect.left)/Math.max(1,rect.width))*2-1;
+      pointer.y=((event.clientY-rect.top)/Math.max(1,rect.height))*2-1;
+      if(pointer.down){
         const dx=event.clientX-pointer.lastX;
         pointer.lastX=event.clientX;
-        pointer.drag+=dx*0.006;
+        pointer.dragAngle+=dx*0.006;
       }
     }
-    function onPointerDown(event) {
+    function pointerDown(event){
       pointer.down=true;
       pointer.lastX=event.clientX;
-      if (canvas.setPointerCapture) canvas.setPointerCapture(event.pointerId);
+      if(canvas.setPointerCapture)canvas.setPointerCapture(event.pointerId);
       canvas.classList.add("is-dragging");
     }
-    function onPointerUp() {
+    function pointerUp(){
       pointer.down=false;
       canvas.classList.remove("is-dragging");
     }
-    function onScroll() {
-      const rect=stage.getBoundingClientRect();
-      const h=window.innerHeight||800;
-      scrollProgress=THREE.MathUtils.clamp((h-rect.top)/(h+rect.height),0,1);
-    }
-    function resize() {
-      if (!stage.isConnected) return;
-      const w=Math.max(1,stage.clientWidth);
-      const h=Math.max(1,stage.clientHeight);
-      camera.aspect=w/h;
+    function resize(){
+      if(!stage.isConnected)return;
+      const width=Math.max(1,stage.clientWidth),height=Math.max(1,stage.clientHeight);
+      camera.aspect=width/height;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,lowPower?1.1:1.6));
-      renderer.setSize(w,h,false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,lowPower?1:1.45));
+      renderer.setSize(width,height,false);
     }
-    function renderFrame(now=0) {
-      if (destroyed) return;
+    function onVisibility(){visible=!document.hidden;}
+    function renderFrame(now=0){
+      if(destroyed)return;
       raf=requestAnimationFrame(renderFrame);
-      if (!visible || document.hidden) return;
-      if (lowPower && now-lastRender < 1000/30) return;
-      lastRender=now;
-      const t=clock.getElapsedTime();
-      const motion=reducedMotion?0:1;
-      const targetY=pointer.drag+(cameraPointer.x*0.12)+(Math.sin(t*0.18)*0.08*motion);
-      building.rotation.y += (targetY-building.rotation.y)*0.035;
-      building.rotation.x += ((-0.018+cameraPointer.y*0.025*motion)-building.rotation.x)*0.03;
-      building.position.y = Math.sin(t*0.65)*0.055*motion;
-      orbit.rotation.z += 0.0008*motion;
-      orbit2.rotation.y -= 0.00055*motion;
-      particles.rotation.y += 0.00028*motion;
-      camera.position.x += ((21+cameraPointer.x*0.9)-camera.position.x)*0.025;
-      camera.position.y += ((12.8+scrollProgress*1.2-cameraPointer.y*0.35)-camera.position.y)*0.025;
-      camera.position.z += ((25-scrollProgress*1.2)-camera.position.z)*0.02;
-      camera.lookAt(0,6.5+scrollProgress*0.55,0);
+      if(!visible||document.hidden)return;
+      if(lowPower&&now-lastFrame<1000/30)return;
+      lastFrame=now;
+      const elapsed=clock.getElapsedTime();
+      const autoDrift=reducedMotion?0:1;
+      const orbitAngle=0.95-scrollProgress*1.82+pointer.dragAngle+pointer.x*0.06;
+      const zoom=Math.sin(scrollProgress*Math.PI);
+      const radius=62-zoom*10.5;
+      const cameraHeight=18.5-zoom*2.6+pointer.y*0.95;
+      const desired=new THREE.Vector3(Math.sin(orbitAngle)*radius,cameraHeight,Math.cos(orbitAngle)*radius);
+      camera.position.lerp(desired,reducedMotion?1:0.055);
+      camera.lookAt(-1.5,5.0+zoom*0.3,0);
+      if(autoDrift){
+        building.position.y=Math.sin(elapsed*0.62)*0.018;
+        particles.rotation.y+=0.00018;
+        flags.forEach(flag=>{
+          const attr=flag.geometry.attributes.position;
+          const base=flag.userData.base;
+          for(let i=0;i<attr.count;i++){
+            const x=base[i*3],y=base[i*3+1];
+            attr.setZ(i,Math.sin(elapsed*2.0+x*2.2)*0.095*(x+0.9)*(y/1.05));
+          }
+          attr.needsUpdate=true;
+          flag.geometry.computeVertexNormals();
+        });
+      }
       renderer.render(scene,camera);
     }
-    function cleanup() {
+
+    function cleanup(){
       destroyed=true;
       cancelAnimationFrame(raf);
       window.removeEventListener("resize",resize);
-      window.removeEventListener("scroll",onScroll);
-      canvas.removeEventListener("pointermove",onPointerMove);
-      canvas.removeEventListener("pointerdown",onPointerDown);
-      canvas.removeEventListener("pointerup",onPointerUp);
-      canvas.removeEventListener("pointercancel",onPointerUp);
+      window.removeEventListener("scroll",updateScroll);
+      document.removeEventListener("visibilitychange",onVisibility);
+      canvas.removeEventListener("pointermove",pointerMove);
+      canvas.removeEventListener("pointerdown",pointerDown);
+      canvas.removeEventListener("pointerup",pointerUp);
+      canvas.removeEventListener("pointercancel",pointerUp);
+      stage.classList.remove("webgl-ready");
       renderer.dispose();
-      scene.traverse(obj=>{
-        if (obj.geometry) obj.geometry.dispose();
-        if (obj.material) {
-          if (Array.isArray(obj.material)) obj.material.forEach(m=>m.dispose());
-          else obj.material.dispose();
+      scene.traverse(object=>{
+        if(object.geometry)object.geometry.dispose();
+        if(object.material){
+          if(Array.isArray(object.material))object.material.forEach(material=>material.dispose());
+          else object.material.dispose();
         }
       });
     }
 
-    canvas.addEventListener("pointermove",onPointerMove);
-    canvas.addEventListener("pointerdown",onPointerDown);
-    canvas.addEventListener("pointerup",onPointerUp);
-    canvas.addEventListener("pointercancel",onPointerUp);
+    canvas.addEventListener("pointermove",pointerMove);
+    canvas.addEventListener("pointerdown",pointerDown);
+    canvas.addEventListener("pointerup",pointerUp);
+    canvas.addEventListener("pointercancel",pointerUp);
     window.addEventListener("resize",resize,{passive:true});
-    window.addEventListener("scroll",onScroll,{passive:true});
-    let io=null;
-    if ("IntersectionObserver" in window) {
-      io=new IntersectionObserver(entries=>{
-        visible=entries.some(e=>e.isIntersecting);
-      },{threshold:0.01});
-      io.observe(stage);
+    window.addEventListener("scroll",updateScroll,{passive:true});
+    document.addEventListener("visibilitychange",onVisibility);
+    let intersection=null;
+    if("IntersectionObserver" in window){
+      intersection=new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);},{threshold:0.01});
+      intersection.observe(stage);
     }
-    const baseCleanup=cleanup;
-    cleanup=()=>{
-      if (io) io.disconnect();
-      baseCleanup();
-    };
+    const originalCleanup=cleanup;
+    cleanup=()=>{if(intersection)intersection.disconnect();originalCleanup();};
     resize();
-    onScroll();
+    updateScroll();
     stage.classList.add("webgl-ready");
     renderFrame();
     activeScene={stage,destroy:cleanup};
   }
 
-  function disconnectScene() {
-    if (activeScene) {
-      activeScene.destroy();
-      activeScene=null;
-    }
+  function disconnectScene(){
+    if(activeScene){activeScene.destroy();activeScene=null;}
   }
 
-  function pageChanged(event) {
-    if (event && event.detail && event.detail.page==="home") {
-      requestAnimationFrame(mountScene);
-      observeRevealElements();
-    } else {
+  function animateContent(){
+    const root=document.getElementById("pageContent");
+    if(!root)return;
+    root.classList.remove("route-enter");
+    void root.offsetWidth;
+    root.classList.add("route-enter");
+    const targets=root.querySelectorAll("[data-reveal],.page-heading,.content-section,.notice,.grid-2>.panel,.grid-3>.info-card,.grid-2>.info-card");
+    if(reducedMotion||!("IntersectionObserver" in window)){
+      targets.forEach(element=>element.classList.add("is-visible"));
+    }else{
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },{threshold:0.08,rootMargin:"0px 0px -5% 0px"});
+      targets.forEach(element=>{
+        element.classList.add("motion-reveal");
+        observer.observe(element);
+      });
+    }
+    if(!reducedMotion&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+      root.querySelectorAll(".explore-card,.service-tile,.info-card,.school-card").forEach(card=>{
+        if(card.dataset.depthReady)return;
+        card.dataset.depthReady="1";
+        card.addEventListener("pointermove",event=>{
+          const rect=card.getBoundingClientRect();
+          const px=(event.clientX-rect.left)/rect.width;
+          const py=(event.clientY-rect.top)/rect.height;
+          const rx=(0.5-py)*3.8,ry=(px-0.5)*5;
+          card.style.transform="perspective(900px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-3px)";
+        });
+        card.addEventListener("pointerleave",()=>{card.style.transform="";});
+      });
+    }
+    root.querySelectorAll("[data-count]").forEach(element=>{
+      const target=Number(element.getAttribute("data-count"));
+      if(!Number.isFinite(target))return;
+      if(reducedMotion){element.textContent=String(target);return;}
+      const started=performance.now();
+      function tick(time){
+        const progress=Math.min(1,(time-started)/950);
+        element.textContent=String(Math.round(target*(1-Math.pow(1-progress,3))));
+        if(progress<1&&element.isConnected)requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function pageChanged(event){
+    const page=event&&event.detail&&event.detail.page;
+    if(page==="home"){
+      requestAnimationFrame(()=>{mountScene();animateContent();});
+    }else{
       disconnectScene();
+      animateContent();
     }
   }
-
-  function observeRevealElements() {
-    const elements=document.querySelectorAll("#pageContent [data-reveal]");
-    if (!elements.length) return;
-    if (!("IntersectionObserver" in window)) {
-      elements.forEach(el=>el.classList.add("is-visible"));
-      return;
-    }
-    const io=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    },{threshold:0.12});
-    elements.forEach(el=>io.observe(el));
+  function updateGlobalScroll(){
+    const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    const progress=clamp(window.scrollY/max,0,1);
+    document.documentElement.style.setProperty("--site-scroll",progress);
   }
-
-  function addCardDepth() {
-    if (window.matchMedia("(hover: none)").matches || reducedMotion) return;
-    document.querySelectorAll("#pageContent .explore-card").forEach(card=>{
-      card.addEventListener("pointermove",event=>{
-        const r=card.getBoundingClientRect();
-        const px=(event.clientX-r.left)/r.width;
-        const py=(event.clientY-r.top)/r.height;
-        const rx=(0.5-py)*5.5;
-        const ry=(px-0.5)*7;
-        card.style.transform="perspective(900px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-4px)";
-      });
-      card.addEventListener("pointerleave",()=>{card.style.transform="";});
-    });
-  }
-
-  function revealAndPolish() {
-    observeRevealElements();
-    addCardDepth();
-    document.querySelectorAll("[data-count]").forEach(el=>{
-      const target=Number(el.getAttribute("data-count"));
-      if (!Number.isFinite(target)) return;
-      if (reducedMotion) {
-        el.textContent=String(target);
-        return;
-      }
-      const start=performance.now();
-      const duration=1100;
-      function step(now) {
-        const p=Math.min(1,(now-start)/duration);
-        const eased=1-Math.pow(1-p,3);
-        el.textContent=String(Math.round(target*eased));
-        if (p<1 && el.isConnected) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
-  }
-
   window.addEventListener("futo:page-rendered",pageChanged);
-  if (document.readyState==="loading") {
+  window.addEventListener("scroll",updateGlobalScroll,{passive:true});
+  window.addEventListener("resize",updateGlobalScroll,{passive:true});
+  if(document.readyState==="loading"){
     document.addEventListener("DOMContentLoaded",()=>pageChanged({detail:{page:location.hash.slice(1)||"home"}}),{once:true});
-  } else {
+  }else{
     pageChanged({detail:{page:location.hash.slice(1)||"home"}});
   }
-  window.addEventListener("futo:page-rendered",()=>{if (location.hash===""||location.hash==="#home") revealAndPolish();});
-  window.addEventListener("pageshow",()=>{if (location.hash===""||location.hash==="#home") revealAndPolish();});
+  updateGlobalScroll();
 })();

@@ -287,7 +287,7 @@ body:before{content:"";position:fixed;z-index:70;left:0;top:0;height:2px;width:c
 #pageContent{background:radial-gradient(ellipse at 12% 6%,rgba(33,98,68,.13),transparent 32%),radial-gradient(ellipse at 93% 34%,rgba(130,94,48,.08),transparent 34%)}
 .campus-film-section{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(390px,.82fr);align-items:stretch;min-height:400svh;overflow:clip;background:radial-gradient(ellipse at 22% 42%,rgba(24,83,58,.24),transparent 40%),linear-gradient(130deg,#06130f 0%,#0a2018 55%,#071914 100%)}
 .campus-film-stage{position:sticky;top:0;align-self:start;height:100svh;min-height:610px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 55% 38%,#bdd7d6 0%,#86aeb0 33%,#375b5b 67%,#102b25 100%);box-shadow:inset -30px 0 55px rgba(2,13,9,.2)}
-.scene-fallback{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#52766b;transition:opacity .6s}
+.scene-fallback{position:absolute;inset:0;z-index:0;overflow:hidden;background:#52766b;transition:opacity .6s}
 .scene-fallback img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;filter:brightness(.62) saturate(.72) contrast(1.08);opacity:.65;transform:scale(1.04)}
 .scene-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(5,18,13,.18),transparent 40%,rgba(5,18,13,.23)),linear-gradient(0deg,rgba(4,18,13,.6),transparent 33%,rgba(4,18,13,.17))}
 #futo3dCanvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;outline:none;touch-action:pan-y;cursor:grab}

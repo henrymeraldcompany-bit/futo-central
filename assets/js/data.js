@@ -163,6 +163,7 @@ availability:[
 {area:"Secure admin CMS and user accounts",status:"Not connected",detail:"This first release is a static public information app, without privileged admin login or private database."}
 ],
 sources:[
+{name:"FUTO Senate Building photograph",type:"Official FUTO Resources photograph",url:"https://resources.futo.edu.ng/wp-content/uploads/2023/03/senate-building-1024x684.webp",use:"Architectural reference for the homepage 3D reconstruction; unseen dimensions and elevations are illustrative."},
 {name:"FUTO — Our History",type:"Official university website",url:"https://futo.edu.ng/history",use:"Establishment, opening, location and institutional history."},
 {name:"FUTO — Admissions",type:"Official university website",url:"https://futo.edu.ng/Admissions/",use:"Admission routes and general requirements."},
 {name:"FUTO — University Admission Office",type:"Official university website",url:"https://futo.edu.ng/center/uao",use:"Admission office role and programme groupings."},
